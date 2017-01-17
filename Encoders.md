@@ -39,3 +39,4 @@ The ENC-EC35 is an optical commutation encoder with 10,000 lines per rotation. T
 13|red|+5V|11
 14|black|GND|3
 15|grey|NC|NC
+
