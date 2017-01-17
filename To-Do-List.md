@@ -2,4 +2,3 @@
 
 - [] writing Wiki
 
-`git status`
