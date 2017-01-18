@@ -2,7 +2,9 @@ Motion control card comes in 2 and 4 channel version.
 
 ## General Setup
 
-`Sys.WpKey=$AAAAAAAA							
+```
+Sys.WpKey=$AAAAAAAA	
+```						
 
 // enable writing to hardware registers
 
