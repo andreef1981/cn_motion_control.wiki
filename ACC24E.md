@@ -2,13 +2,11 @@ Motion control card comes in 2 and 4 channel version.
 
 ## General Setup
 
+Enable writing to hardware register
 ```
 Sys.WpKey=$AAAAAAAA	
 ```						
-
-// enable writing to hardware registers
-
-//Global Clock Settings
+Global Clock Settings
 
 Gate3[0].PhaseFreq=9035.69;
 Gate3[0].PhaseClockDiv=0;						// [0..3] only used if PhaseServoDir = 0 (master)
