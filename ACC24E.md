@@ -21,7 +21,7 @@ Sys.PhaseOverServoPeriod=1/(Gate3[m].ServoClockDiv+1)			// resulting from input 
 Sys.ServoPeriod=1000*(Gate3[m].ServoClockDiv+1)/Gate3[m].PhaseFreq	// resulting from input above
 ```
 
-# Channel Setup (Gate[3].Chan[n])
+# Channel Setup (Gate3[m].Chan[n])
 
 ```
 Gate3[0].Chan[1].PfmWidth=15				// Channel pulse-frequency-modulation output
