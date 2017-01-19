@@ -31,7 +31,7 @@ In this mode, the channel’s TimerA register contains the pulse-count value lat
 
 ### With encoder
 
-|```
+```
 Gate3[0].Chan[1].TimerMode=0
 ```
 In “hardware 1/T” mode, the channel’s timers are used to measure the time between the last two decoded counts (regardless of the decode mode), and the time since the last count, both measured in encoder SCLK cycles. Each SCLK cycle, the ratio of these values is used to compute the estimated fractional-count value, and this value, combined with the whole-count value, can be latched at any time by the servo interrupt, phase interrupt, or the specified trigger condition, giving all of these tasks “sub-count” resolution. It is also available to be checked against the “position compare” A and B output registers, giving that function sub-count resolution as well.
