@@ -9,15 +9,15 @@ Sys.WpKey=$AAAAAAAA
 Global Clock Settings
 
 ```
-Gate3[m].PhaseFreq=9035.69
-Gate3[m].PhaseClockDiv=0  // [0..3] only used if PhaseServoDir = 0 (master)
-Gate3[m].ServoClockDiv=3  // [0..15] only used if PhaseServoDir = 0 (master)
-Gate3[m].AdcAmpStrobe=$fffffc;	// $fffffc is default value
-Gate3[m].PfmClockDiv=7							// [0..15] default 5 -> 100MHz/2^5 = 3.125 MHz
-									// each PFM clock cycle a 24 bit active phase D command value
-									// is added to 24 bit accumulator; 7->781.25kHz
-Gate3[m].EncClockDiv=5							// [0..15] default 5 -> 100MHz/2^5 = 3.125 MHz
-Sys.PhaseOverServoPeriod=1/(Gate3[m].ServoClockDiv+1)			// resulting from input above
+Gate3[m].PhaseFreq=9035.69;
+Gate3[m].PhaseClockDiv=0;											// [0..3] only used if PhaseServoDir = 0 (master)
+Gate3[m].ServoClockDiv=3;											// [0..15] only used if PhaseServoDir = 0 (master)
+Gate3[m].AdcAmpStrobe=$fffffc;										// $fffffc is default value
+Gate3[m].PfmClockDiv=7												// [0..15] default 5 -> 100MHz/2^5 = 3.125 MHz
+																	// each PFM clock cycle a 24 bit active phase D command value
+																	// is added to 24 bit accumulator; 7->781.25kHz
+Gate3[m].EncClockDiv=5												// [0..15] default 5 -> 100MHz/2^5 = 3.125 MHz
+Sys.PhaseOverServoPeriod=1/(Gate3[m].ServoClockDiv+1)				// resulting from input above
 Sys.ServoPeriod=1000*(Gate3[m].ServoClockDiv+1)/Gate3[m].PhaseFreq	// resulting from input above
 ```
 
