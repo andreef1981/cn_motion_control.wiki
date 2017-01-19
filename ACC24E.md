@@ -162,6 +162,62 @@ Gate3[m].Chan[n].CaptCtrl constitutes bits 6 – 9 of the full-word element Gate
 
 # Encoder Table Setup
 
+```
+EncTable[2].Type = 1									// Encoder table entry conversion method
+														// default=auto based on hardware
+														// range 0to15
+														// .Type=1 Single-word (32-bit) read
+														// (software reference manual p. 209)
+
+EncTable[2].pEnc =  Gate3[0].Chan[1].TimerA.a			// Encoder table entry primary source address
+														// The typical addresses used depend on the 
+														// conversion type. For type 1
+														// .pEnc=Gate3[2].Chan[2].ServoCapt.a For a
+														// PMAC3-style ASIC channel’s encoder counter
+														// value with hardware interpolation from either
+														// timer data (1/T) used with encoder
+														// .pEnc =  Gate3[0].Chan[1].TimerA.a for internal
+														// feedback loop with PFM signal no encoder
+														// (software reference manual p. 199)
+
+EncTable[2].index1 = 0									// Encoder table entry first conversion factor
+														// type specific. For type 1 left shift of 32 bit
+														// register
+														// (software reference manual p. 185)
+EncTable[2].index2 = 0									// Encoder table entry first conversion factor
+														// type specific. For type 1 right shift of 32 bit
+														// register
+														// (software reference manual p. 188)
+EncTable[2].index3 = 0									// Encoder table entry first conversion factor
+														// type specific. For type 1 derivative
+														// (software reference manual p. 191)
+EncTable[2].index4 = 0									// Encoder table entry first conversion factor
+														// type specific. For type 1 integrations if index2
+														// > 32
+														// (software reference manual p. 193)
+EncTable[2].MaxDelta = 0								// Encoder table entry maximum legal output change
+														// type specific. For type 1 if derivative limiting
+														// is enabled. .MaxDelta=0 disabled
+														// (software reference manual p. 197)
+EncTable[2].ScaleFactor = 1/256							// Encoder table entry output scale factor
+														// type 1: (single-word read): After the two shifting
+														// operations specified by index2 and index1, the LSB 
+														// of the actual data is typically in Bit (32 minus 
+														// number of bits) of the 32-bit word. Since most users
+														// want the output to be in units of LSBs of actual
+														// data, this intermediate result must be multiplied
+														// by 2-(32-[# of bits]). For example, if there were
+														// 20 bits of real data, ScaleFactor should be set to
+														// 2-(32-20), or 2-12, which is 0.00244140625.
+														// (software reference manual p. 205)
+														// To get the output of the conversion table in units
+														// of encodre counts (most common),
+														// EncTable[n].ScaleFactor should be set to 1/256 with 
+														// encoder and 1.0 without encoder
+														// (ACC24E reference manual p. 36 and 114)
+
+```
+
 **EncTable[n].Type** EncTable[n].type specifies the conversion method used for this entry of the table. A value of 0 specifies “end of table”; no higher-numbered entry will be executed, even if that entry specifies a real conversion.
 The following conversion types (methods) are supported:
 
