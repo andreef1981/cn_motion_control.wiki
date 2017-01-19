@@ -128,3 +128,20 @@ Gate3[m].Chan[n].CaptCtrl constitutes bits 6 – 9 of the full-word element Gate
 
 # Encoder Table Setup
 
+**EncTable[n].Type** EncTable[n].type specifies the conversion method used for this entry of the table. A value of 0 specifies “end of table”; no higher-numbered entry will be executed, even if that entry specifies a real conversion.
+The following conversion types (methods) are supported:
+0: End of table
+1: Single-word (32-bit) read
+2: Double-word (24-bit + 8-bit) read
+3: Software 1/T encoder extension
+4: Sinusoidal encoder arctangent extension
+5: Four-byte read
+6: Resolver direct conversion
+7: Extended hardware sinusoidal interpolation
+8: Addition of two sources
+9: Subtraction of two sources
+10: Triggered time base
+11: Floating-point read
+12: Single-word read with error check
+13+: (Reserved for future use)
+
