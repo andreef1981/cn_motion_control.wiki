@@ -23,6 +23,53 @@ Sys.ServoPeriod=1000*(Gate3[m].ServoClockDiv+1)/Gate3[m].PhaseFreq	// resulting 
 
 ## Channel Setup (Gate[3].Chan[n])
 
+```
+Gate3[0].Chan[1].PfmWidth=15				// Channel pulse-frequency-modulation output
+											// pulse width (software reference manual p. 322)
+											// units of pfm cycles; default 15
+Gate3[0].Chan[1].OutputMode=8				// Servo IC channel output mode select; default=0
+											// .outputMode=8 PFM on channel D
+											// (software reference manual p. 314)
+Gate3[0].Chan[1].PackOutData=0				// IC channel PWM/DAC “pack” enable; default=1
+											// .PackOutData=0 no packaging all in seperate 
+											// registers (software reference manual p. 317)
+Gate3[0].Chan[1].OutputPol=0    			// IC channel phase output inversion control
+											// default=0, range 0to3
+											// (software reference manual p. 315)
+Gate3[0].Chan[1].PfmDirPol=0    			// IC channel PFM direction polarity control
+											// default=0 range 0ro1
+											// (software reference manual p. 320)
+Gate3[0].Chan[1].TimerMode=3				// IC Channel encoder timer control; default=0
+											// .TimerMode=0 mu's are set by quadrature encoder
+											// .TimerMode=3 internal puls and direction drive
+											// channels timer circuit as counter leaves encoder
+											// counter available for external signal 
+											// (software reference manual p. 331)
+
+Gate3[0].Chan[1].EncCtrl=8					// IC channel encoder decode control; default 7; 
+											// range 0to15, how to decode input signal,
+											//.EncCtrl=7 mu's are set by quadrature encoder 
+											// (x4 quadrature decode CW)
+											// .EncCtrl=7 mu's are set by quadrature encoder (x4
+											// quadrature decode CCW
+											// .EncCtrl=8 internal puls and direction CW
+											// (software reference manual p. 306)
+							
+//Gate3[0].Chan[1].Pfm=0					// not part of delta tau basic setup
+											// IC channel pulse-frequency modulation register 
+											// command value; default 0; range [-2,147,483,392..
+											// 2,147,483,391], default 0
+											//command value for pfm accumulator
+											// f_out = gate.chan.pfm * f_pfmclk / 4,294,483,648
+											// (software reference manual p. 319)
+Gate3[0].Chan[1].CaptCtrl=2					// IC Channel position-capture control, default=1
+											// range 0to15
+											// 1 capture on index high
+											// 2 capture on flag high
+											// 10 capture on flag low
+											// (software reference manual p. 304)
+```
+
 ### No encoder
 ```
 Gate3[m].Chan[n].TimerMode=3
