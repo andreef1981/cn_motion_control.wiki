@@ -67,6 +67,7 @@ Gate3[0].Chan[1].EncCtrl=8					// IC channel encoder decode control; default 7;
 											//command value for pfm accumulator
 											// f_out = gate.chan.pfm * f_pfmclk / 4,294,483,648
 											// (software reference manual p. 319)
+
 Gate3[0].Chan[1].CaptCtrl=2					// IC Channel position-capture control, default=1
 											// range 0to15
 											// 1 capture on index high
