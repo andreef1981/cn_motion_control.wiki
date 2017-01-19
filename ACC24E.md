@@ -43,3 +43,32 @@ Gate3[m].Chan[n].EncCtrl=7
 In this mode, the channel’s 32-bit PhaseCapt, ServoCapt, and HomeCapt registers all contain 8 bits of fractional count value computed by the 1/T circuitry in their LSByte. The channel’s TimerA and TimerB registers both contain 12 bits of fractional count value computed by the 1/T circuitry in their least significant bits, with TimerA latched on the servo interrupt, and TimerB latched on the selected capture trigger.
 
 **Gate3[m].Chan[n].EncCtrl=7**
+
+### Flags
+
+```
+Gate3[m].Chan[n].CaptCtrl=2
+```
+**Gate3[m].Chan[n].CaptCtrl** determines which input signal or combination of signals for this PMAC3-style interface IC, and which polarity, triggers a hardware position capture of the counter for this channel’s encoder. If a flag input (home, limit, or user) is used, Gate3[m].Chan[n].CaptFlagChan determines which channel’s flag is used, and Gate3[m].Chan[n].CaptFlagSel determines which individual flag from the selected channel.  
+Proper setup of this variable is essential for a successful homing search move or other move-until-trigger for the motor using this channel for its position-loop feedback and flags if the super-accurate hardware position capture function is used. If Motor[x].CaptureMode is set to 0, 1, or 3 to select hardware trigger (with or without hardware position capture), this variable must be set up properly.
+The following settings of Gate3[m].Chan[n].CaptCtrl may be used:
+- Gate3[m].Chan[n].CaptCtrl = 0: Immediate or Hall capture
+- Gate3[m].Chan[n].CaptCtrl = 1: Capture on Index (CHCn) high
+- Gate3[m].Chan[n].CaptCtrl = 2: Capture on Flag high
+- Gate3[m].Chan[n].CaptCtrl = 3: Capture on (Index low AND Flag low)
+- Gate3[m].Chan[n].CaptCtrl = 4: Immediate or Hall capture
+- Gate3[m].Chan[n].CaptCtrl = 5: Capture on Index (CHCn) low
+- Gate3[m].Chan[n].CaptCtrl = 6: Capture on Flag high
+- Gate3[m].Chan[n].CaptCtrl = 7: Capture on (Index high AND Flag low)
+- Gate3[m].Chan[n].CaptCtrl = 8: Immediate or Hall capture
+- Gate3[m].Chan[n].CaptCtrl = 9: Capture on Index (CHCn) high
+- Gate3[m].Chan[n].CaptCtrl = 10: Capture on Flag low
+- Gate3[m].Chan[n].CaptCtrl = 11: Capture on (Index low AND Flag high)
+- Gate3[m].Chan[n].CaptCtrl = 12: Immediate or Hall capture
+- Gate3[m].Chan[n].CaptCtrl = 13: Capture on Index (CHCn) low
+- Gate3[m].Chan[n].CaptCtrl = 14: Capture on Flag low
+- Gate3[m].Chan[n].CaptCtrl = 15: Capture on (Index high AND Flag high)
+If bits 0 and 1 of this variable are both set to 0 (element value 0, 4, 8, or 12) and Gate3[m].Chan[n].GatedIndexSel for the same channel is 0, the capture trigger will occur immediately if the trigger is armed. If Gate3[m].Chan[n].GatedIndexSel for the same channel is 1, the trigger will occur on the next transition of any of the U, V, or W “Hall” input flags.  
+The trigger is armed when the position-capture register Gate3[m].Chan[n].HomeCapt is read. This sets the status element Gate3[m].Chan[n].PosCapt to 0, indicating that the trigger is armed, but the next trigger has not occurred. In Power PMAC’s move-until-trigger functions, this read is performed automatically at the beginning of the move so the trigger is always armed. After this, as soon as the IC hardware sees a transition that puts the specified input lines are into the specified states, the trigger will occur – it is edge-triggered, not level-triggered (unlike the older DSPGATE1 IC that uses the Gate1[i] data structure. A transition is required after arming to produce a trigger.  
+Gate3[m].Chan[n].CaptCtrl constitutes bits 6 – 9 of the full-word element Gate3[m].Chan[n].InCtrl. It is write-protected, so it cannot be changed without first writing the proper key value into Gate3[m].WpKey (which happens automatically in the script environment if the proper key value is in Sys.WpKey).
+
