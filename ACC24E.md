@@ -27,18 +27,23 @@ Sys.ServoPeriod=1000*(Gate3[m].ServoClockDiv+1)/Gate3[m].PhaseFreq	// resulting 
 Gate3[0].Chan[1].PfmWidth=15				// Channel pulse-frequency-modulation output
 											// pulse width (software reference manual p. 322)
 											// units of pfm cycles; default 15
+
 Gate3[0].Chan[1].OutputMode=8				// Servo IC channel output mode select; default=0
 											// .outputMode=8 PFM on channel D
 											// (software reference manual p. 314)
+
 Gate3[0].Chan[1].PackOutData=0				// IC channel PWM/DAC “pack” enable; default=1
 											// .PackOutData=0 no packaging all in seperate 
 											// registers (software reference manual p. 317)
+
 Gate3[0].Chan[1].OutputPol=0    			// IC channel phase output inversion control
 											// default=0, range 0to3
 											// (software reference manual p. 315)
+
 Gate3[0].Chan[1].PfmDirPol=0    			// IC channel PFM direction polarity control
 											// default=0 range 0ro1
 											// (software reference manual p. 320)
+
 Gate3[0].Chan[1].TimerMode=3				// IC Channel encoder timer control; default=0
 											// .TimerMode=0 mu's are set by quadrature encoder
 											// .TimerMode=3 internal puls and direction drive
