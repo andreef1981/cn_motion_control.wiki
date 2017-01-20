@@ -131,7 +131,7 @@ EncTable[3].pEnc=Gate3[2].Chan[2].ServoCapt.a
 **EncTable[o].ScaleFactor = 1/256** type 1: (single-word read): After the two shifting operations specified by index2 and index1, the LSB of the actual data is typically in Bit (32 minus number of bits) of the 32-bit word. Since most users want the output to be in units of LSBs of actual data, this intermediate result must be multiplied by 2-(32-[# of bits]). For example, if there were 20 bits of real data, ScaleFactor should be set to 2-(32-20), or 2-12, which is 0.00244140625. (software reference manual p. 205)  
 To get the output of the conversion table in units of encodre counts (most common), EncTable[o].ScaleFactor should be set to 1/256 (ACC24E reference manual p. 36)
 
-## Flags
+# Flags
 
 ```
 Gate3[m].Chan[n].CaptCtrl=2
@@ -160,6 +160,16 @@ If bits 0 and 1 of this variable are both set to 0 (element value 0, 4, 8, or 12
 The trigger is armed when the position-capture register Gate3[m].Chan[n].HomeCapt is read. This sets the status element Gate3[m].Chan[n].PosCapt to 0, indicating that the trigger is armed, but the next trigger has not occurred. In Power PMAC’s move-until-trigger functions, this read is performed automatically at the beginning of the move so the trigger is always armed. After this, as soon as the IC hardware sees a transition that puts the specified input lines are into the specified states, the trigger will occur – it is edge-triggered, not level-triggered (unlike the older DSPGATE1 IC that uses the Gate1[i] data structure. A transition is required after arming to produce a trigger.  
 Gate3[m].Chan[n].CaptCtrl constitutes bits 6 – 9 of the full-word element Gate3[m].Chan[n].InCtrl. It is write-protected, so it cannot be changed without first writing the proper key value into Gate3[m].WpKey (which happens automatically in the script environment if the proper key value is in Sys.WpKey).
 
+## Wiring of limit switches
+
+We use normally closed output (1 if not closed) of limit switches, i.e. transition from 1 to 0 will trigger limit position
+
+switch|description|DeltaTau
+:---|:---|:---
+normally closed|normally closed|plimit or mlimit
+normally open |normally open|NC
+common| common| ??
+NC|power|+15v
 # Encoder Table Setup
 
 ```
