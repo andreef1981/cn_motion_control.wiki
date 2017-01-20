@@ -236,3 +236,89 @@ The following conversion types (methods) are supported:
 - 12: Single-word read with error check
 - 13: (Reserved for future use)
 
+# Motor[x] setup
+
+```
+//Motor Control
+
+Motor[2].Ctrl=Sys.ServoCtrl							// Pointer to selected servo loop algorithm
+													// default .Ctrl=Sys.ServoCtrl standard PID
+													// Sys.PidCtrl very simple but fast
+													// Sys.AdaptiveCtrl adaptive PID
+													// Sys.PosCtrl just positon output no PID
+													// (software reference manual p. 370)
+
+Motor[2].PhaseCtrl=0								// Control flag to activate commutation tasks,
+													// default=0 range 0to15
+													// .PhaseCtrl=0 no phase commutation for steppers
+													// (software reference manual p. 422)
+
+Motor[2].ServoCtrl=1								// Control flag to activate servo tasks
+													// default=0 range 0to15
+													// .ServoCtrl=1 standard servo mode
+													// (software reference manual p. 447)
+
+Motor[2].pDac=Gate3[0].Chan[1].Pfm.a				// Command output pointer
+													// (software reference manual p. 417)
+
+Motor[2].pAmpFault=0                  				// Amplifier-fault (input) flag pointer
+													// default=0 disabled
+													// pAmpFault = Gate3[m].Chan[n].Status.a to use
+													// (software reference manual p. 410)
+
+Motor[2].pAmpEnable=Gate3[0].Chan[1].OutCtrl.a		// Amplifier-enable (output) flag pointer
+													// .pAmpEnable=Gate3[0].Chan[1].OutCtrl.a use 
+													// .pAmpEnable=1 enable always
+													// (software reference manual p. 409)
+
+Motor[2].pLimits = Gate3[0].Chan[1].Status.a		// Overtravel limit (input) flag pointer
+													// .pLimits = Gate3[0].Chan[1].Status.a use flags
+													// .pLimits = 0 disable flags
+													// (software reference manual p. 433)
+
+Motor[2].pCaptFlag = Gate3[0].Chan[1].Status.a		// Encoder capture trigger (input) flag pointer
+													// (software reference manual p. 415)
+
+Motor[2].pCaptPos = Gate3[0].Chan[1].HomeCapt.a		// Encoder captured position pointer
+													// (software reference manual p. 415)
+
+Motor[2].pEnc = EncTable[2].a						// Outer (position) loop position feedback pointer
+													// (software reference manual p. 418)
+
+Motor[2].pEnc2 = EncTable[2].a						// Inner (velocity) loop position feedback pointer
+													// (software reference manual p. 418)
+													              
+// Motor PID servo setup
+
+Motor[2].Servo.Kp = 4					// PID proportiona term		
+Motor[2].Servo.Ki = 0.001				// PID integral term
+Motor[2].Servo.Kvfb= 40					// PID velocity feedback (“derivative”) gain term
+
+Motor[2].Servo.BreakPosErr = 2.0		// Servo gain-break error size (deadband)
+Motor[2].Servo.Kbreak = 0				// Servo “gain break” relative gain within this dead band
+
+Motor[x].Servo.MaxPosErr= 10000.0		// Servo-error input magnitude limit
+
+// Motor Speeds
+
+Motor[2].JogSpeed=10					// Jog command velocity magnitude
+										// mu / millisecond
+Motor[2].HomeVel=0.1
+
+Motor[2].JogTa=-200						// Jog accel/decel time or inverse rate
+										// > 0 mu / millisecond
+										// < 0 mu / millisecond^2
+										// -200 -> 0.005 mu/ms^2 -> 5m/s^2 or 0.5g
+
+Motor[2].JogTs=1000						// Jog accel/decel S-curve time or inverse jerk rate
+										// > 0 mu / millisecond
+										// < 0 mu / millisecond^3
+										// -50 -> 0.02m/s^3
+
+Motor[2].BlSize=0						// Backlash size
+
+Motor[2].BlSlewRate =0.0				// Backlash take-up rate
+
+Motor[2].HomeOffset=0.0					// Position referencing offset
+
+```
