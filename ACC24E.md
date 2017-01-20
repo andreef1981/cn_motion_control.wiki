@@ -168,8 +168,8 @@ switch|description|DeltaTau
 :---|:---|:---
 normally closed|normally closed|plimit or mlimit
 normally open |normally open|NC
-common| common| ??
-NC|power|+15v
+common| common| GND
+NC|+15v | Flag Return
 # Encoder Table Setup
 
 ```
