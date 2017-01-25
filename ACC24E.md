@@ -170,6 +170,15 @@ normally closed|normally closed|plimit or mlimit
 normally open |normally open|NC
 common| common| GND
 NC|+15v | Flag Return
+
+Motor4
+mlimit to orange wire (and home flag)
+plimit to blue wire
+
+Motor5
+mlimit to blue wire (and Home flag)
+plimit to orange wire
+
 # Encoder Table Setup
 
 ```
