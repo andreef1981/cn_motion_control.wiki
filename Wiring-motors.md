@@ -6,7 +6,7 @@ If the latch is oriented on top, he order of the wires from left to right is
 2. RED/WHT
 3. GRN
 4. GRN/WHT
-5 Grounding wire
+5. Grounding wire
 
 The grounding wire (which is the color green). is attached both to the copper braid shield, and to the motor via a ring connector.
 
